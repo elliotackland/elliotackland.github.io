@@ -1,5 +1,5 @@
 ---
-title: De valores incoherentes a un sistema de tokens en tres niveles
+title: Un sistema de tokens para cada tema y pantalla
 client: Banco Sabadell
 system: Galatea
 order: 2

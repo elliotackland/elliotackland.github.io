@@ -1,5 +1,5 @@
 ---
-title: From inconsistent values to a three-level token system
+title: One token system, every theme and screen
 client: Banco Sabadell
 system: Galatea
 order: 2
