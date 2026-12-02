@@ -1,0 +1,136 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { href } from '../site.config';
+import { t, localize, type Lang } from '../i18n/ui';
+import { slugOf } from '../i18n/work';
+
+const { entry, next, lang = 'en' } = Astro.props as any;
+
+const { Content } = await render(entry);
+const d = entry.data;
+const L = lang as Lang;
+const facts = [
+  [t(L, 'case.client'), d.client],
+  [t(L, 'case.role'), d.role],
+  [t(L, 'case.team'), d.team],
+  [t(L, 'case.scope'), d.scope],
+  [t(L, 'case.stack'), d.stack],
+  ...(d.period ? [[t(L, 'case.period'), d.period]] : []),
+];
+---
+<Base lang={L} title={`${d.client}: ${d.title}`} description={d.summary}>
+  <article>
+    <header class="wrap intro">
+      <p class="client"><a href={href(localize(L, '/work'))}>{t(L, 'nav.work')}</a> / {d.client}</p>
+      <h1>{d.title}</h1>
+      <p class="lead measure">{d.summary}</p>
+      <dl class="facts">
+        {facts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        {d.reference && (<div><dt>{t(L, 'case.reference')}</dt><dd><a href={d.reference.url}>{d.reference.label}</a></dd></div>)}
+      </dl>
+    </header>
+    <figure class="wrap cover">
+      <img src={d.cover} alt={d.coverAlt} />
+    </figure>
+    <div class="wrap prose">
+      <Content />
+    </div>
+    <nav class="wrap next" aria-label={t(L, 'case.next')}>
+      <a href={href(localize(L, `/work/${slugOf(next.id)}`))}>
+        <span class="secondary">{t(L, 'case.next')}</span>
+        <span class="next-title">{next.data.client}: {next.data.title}</span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: var(--ea-space-stack-md);
+    padding-top: calc(var(--ea-space-section-gap) * 1.1);
+  }
+  .client { font-size: var(--ea-font-size-small); color: var(--ea-color-content-secondary); }
+  h1 { font-size: clamp(2rem, 6vw, var(--ea-font-size-display)); letter-spacing: -0.03em; max-width: 20ch; }
+  .lead { font-size: var(--ea-font-size-lead); }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--ea-space-stack-md) var(--ea-space-stack-lg);
+    margin: var(--ea-space-stack-md) 0 0;
+    padding-top: var(--ea-space-stack-md);
+    border-top: 1px solid var(--ea-color-border-strong);
+    font-size: var(--ea-font-size-small);
+  }
+  dt { color: var(--ea-color-content-secondary); }
+  dd { margin: 0.15rem 0 0; }
+  .cover { margin-top: calc(var(--ea-space-stack-lg) * 1.5); margin-bottom: 0; }
+  .cover img { width: 100%; max-height: 46rem; object-fit: contain; background: var(--ea-color-surface-sunken); border-radius: 6px; }
+  .next { margin-top: var(--ea-space-section-gap); }
+  .next a {
+    display: grid;
+    gap: var(--ea-space-stack-sm);
+    padding-top: var(--ea-space-stack-md);
+    border-top: 1px solid var(--ea-color-border-strong);
+    text-decoration: none;
+  }
+  .next-title { font-size: var(--ea-font-size-heading); font-weight: 700; letter-spacing: -0.02em; }
+  .next a:hover .next-title { color: var(--ea-color-annotation-default); }
+
+  /* Long-form case study text */
+  .prose { margin-top: var(--ea-space-section-gap); }
+  .prose :global(> *) { max-width: 40rem; }
+  .prose :global(> * + *) { margin-top: var(--ea-space-stack-md); }
+  .prose :global(p), .prose :global(li) { line-height: 1.65; }
+  .prose :global(h2) {
+    font-size: var(--ea-font-size-heading);
+    margin-top: calc(var(--ea-space-stack-lg) * 1.75);
+  }
+  .prose :global(h3) { font-size: var(--ea-font-size-lead); margin-top: var(--ea-space-stack-lg); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.2em; }
+  .prose :global(li + li) { margin-top: var(--ea-space-stack-sm); }
+  .prose :global(figure) {
+    max-width: 64rem;
+    margin: calc(var(--ea-space-stack-lg) * 1.5) 0;
+  }
+  .prose :global(figure img) {
+    width: 100%;
+    border-radius: 6px;
+    background: var(--ea-color-surface-sunken);
+  }
+  .prose :global(figure.diagram img) {
+    max-width: 56rem;
+    background: #fff; /* diagrams are drawn on white */
+    padding: var(--ea-space-stack-md);
+    border: 1px solid var(--ea-color-border-default);
+  }
+  .prose :global(figcaption) {
+    margin-top: var(--ea-space-stack-sm);
+    font-size: var(--ea-font-size-small);
+    color: var(--ea-color-content-secondary);
+    max-width: 40rem;
+  }
+  .prose :global(blockquote) {
+    margin-left: 0;
+    padding-left: var(--ea-space-stack-md);
+    border-left: 2px solid var(--ea-color-annotation-default);
+    font-size: var(--ea-font-size-lead);
+  }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: var(--ea-font-size-small); }
+  .prose :global(th), .prose :global(td) {
+    text-align: left;
+    padding: var(--ea-space-stack-sm) var(--ea-space-stack-md) var(--ea-space-stack-sm) 0;
+    border-bottom: 1px solid var(--ea-color-border-default);
+    vertical-align: top;
+  }
+  .prose :global(th) { color: var(--ea-color-content-secondary); font-weight: 500; }
+  .prose :global(.anatomy) {
+    font-family: var(--ea-font-family-code);
+    font-size: var(--ea-font-size-small);
+    overflow-x: auto;
+    padding: var(--ea-space-stack-md);
+    background: var(--ea-color-surface-sunken);
+    border-radius: 6px;
+  }
+</style>

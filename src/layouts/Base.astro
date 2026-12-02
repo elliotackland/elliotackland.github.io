@@ -1,30 +1,40 @@
 ---
 import '../styles/global.css';
 import { site, href } from '../site.config';
+import { t, localize, switchLang, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: Lang;
 }
-const { title, description = 'Elliot Ackland, design systems architect in Madrid. Multibrand token systems, governance and documentation, now connected to AI.' } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name}, ${site.role}`;
+const { title, lang = 'en' } = Astro.props;
+const description = Astro.props.description ?? t(lang, 'meta.description');
+const fullTitle = title ? `${title}, ${site.name}` : `${site.name}, ${site.role}`;
 const path = Astro.url.pathname;
 const nav = [
-  { label: 'Work', path: '/work' },
-  { label: 'Lab', path: '/lab' },
-  { label: 'About', path: '/about' },
+  { label: t(lang, 'nav.work'), path: '/work' },
+  { label: t(lang, 'nav.lab'), path: '/lab' },
+  { label: t(lang, 'nav.about'), path: '/about' },
 ];
-const isCurrent = (p: string) => path.startsWith(p);
+const isCurrent = (p: string) => path.replace(/^\/es/, '').startsWith(p);
+const enPath = switchLang(path, 'en');
+const esPath = switchLang(path, 'es');
 ---
 <!doctype html>
-<html lang="en" data-theme="light" data-density="comfortable">
+<html lang={lang} data-theme="light" data-density="comfortable">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(esPath, Astro.site)} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
     <script is:inline>
       (function () {
         var d = document.documentElement, theme, density;
@@ -36,27 +46,34 @@ const isCurrent = (p: string) => path.startsWith(p);
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t(lang, 'skip')}</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="wordmark" href={href('/')}>Elliot Ackland</a>
-        <nav aria-label="Main">
+        <a class="wordmark" href={href(localize(lang, '/'))}>Elliot Ackland</a>
+        <nav aria-label={t(lang, 'nav.label')}>
           <ul>
             {nav.map((item) => (
-              <li><a href={href(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a></li>
+              <li><a href={href(localize(lang, item.path))} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a></li>
             ))}
-            <li><a href={`mailto:${site.email}`}>Contact</a></li>
+            <li><a href={`mailto:${site.email}`}>{t(lang, 'nav.contact')}</a></li>
           </ul>
         </nav>
-        <div class="modes" aria-label="Display modes">
-          <div class="switch" role="group" aria-label="Theme">
-            <button type="button" data-set="theme" data-value="light">Light</button>
-            <button type="button" data-set="theme" data-value="dark">Dark</button>
+        <div class="tools">
+          <div class="modes" role="group" aria-label={t(lang, 'modes.label')}>
+            <div class="switch" role="group" aria-label={t(lang, 'modes.theme')}>
+              <button type="button" data-set="theme" data-value="light">{t(lang, 'modes.light')}</button>
+              <button type="button" data-set="theme" data-value="dark">{t(lang, 'modes.dark')}</button>
+            </div>
+            <div class="switch" role="group" aria-label={t(lang, 'modes.density')}>
+              <button type="button" data-set="density" data-value="comfortable">{t(lang, 'modes.comfortable')}</button>
+              <button type="button" data-set="density" data-value="compact">{t(lang, 'modes.compact')}</button>
+            </div>
           </div>
-          <div class="switch" role="group" aria-label="Density">
-            <button type="button" data-set="density" data-value="comfortable">Comfortable</button>
-            <button type="button" data-set="density" data-value="compact">Compact</button>
-          </div>
+          <p class="langs" aria-label={t(lang, 'lang.label')}>
+            <a href={href(enPath)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+            <span aria-hidden="true">/</span>
+            <a href={href(esPath)} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+          </p>
         </div>
       </div>
     </header>
@@ -67,10 +84,7 @@ const isCurrent = (p: string) => path.startsWith(p);
 
     <footer class="site-footer">
       <div class="wrap foot">
-        <p>
-          This site runs on its own token system: four token sets (light, dark, comfortable, compact)
-          generated with Style Dictionary. Base tokens are never published to the CSS.
-        </p>
+        <p>{t(lang, 'footer.tokens')}</p>
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
@@ -136,34 +150,53 @@ const isCurrent = (p: string) => path.startsWith(p);
     text-decoration: underline;
     text-decoration-color: var(--ea-color-annotation-default);
   }
-  .modes {
+  .tools {
     margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ea-space-stack-md);
+  }
+  .modes {
     display: flex;
     flex-wrap: wrap;
     gap: var(--ea-space-stack-sm);
   }
   .switch {
     display: inline-flex;
-    border: 1px solid var(--ea-color-border-strong);
+    border: 1px solid var(--ea-color-border-default);
     border-radius: 999px;
     padding: 2px;
   }
   .switch button {
     font: inherit;
-    font-size: var(--ea-font-size-small);
+    font-size: 0.8125rem;
     color: var(--ea-color-content-secondary);
     background: none;
     border: 0;
     border-radius: 999px;
-    padding: 0.2em 0.8em;
+    padding: 0.15em 0.75em;
     cursor: pointer;
   }
+  .switch button:hover { color: var(--ea-color-content-primary); }
   .switch button[aria-pressed='true'] {
-    background: var(--ea-color-content-primary);
-    color: var(--ea-color-surface-default);
+    background: var(--ea-color-surface-sunken);
+    color: var(--ea-color-content-primary);
+  }
+  .langs {
+    display: flex;
+    gap: 0.4em;
+    font-size: 0.8125rem;
+    color: var(--ea-color-content-secondary);
+  }
+  .langs a { text-decoration: none; color: var(--ea-color-content-secondary); }
+  .langs a:hover { color: var(--ea-color-content-primary); }
+  .langs a[aria-current='true'] {
+    color: var(--ea-color-content-primary);
+    font-weight: 500;
   }
   .site-footer {
-    margin-top: var(--ea-space-section-gap);
+    margin-top: calc(var(--ea-space-section-gap) * 1.25);
     border-top: 1px solid var(--ea-color-border-default);
     font-size: var(--ea-font-size-small);
     color: var(--ea-color-content-secondary);
@@ -176,7 +209,7 @@ const isCurrent = (p: string) => path.startsWith(p);
     padding-block: var(--ea-space-stack-lg);
   }
   .foot p { max-width: 36rem; }
-  @media (max-width: 720px) {
-    .modes { margin-left: 0; }
+  @media (max-width: 760px) {
+    .tools { margin-left: 0; width: 100%; justify-content: space-between; }
   }
 </style>

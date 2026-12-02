@@ -1,0 +1,13 @@
+---
+import Case from '../../../views/Case.astro';
+import { getWork, slugOf } from '../../../i18n/work';
+
+export async function getStaticPaths() {
+  const work = await getWork('es');
+  return work.map((entry, i) => ({
+    params: { id: slugOf(entry.id) },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }));
+}
+---
+<Case {...Astro.props} lang="es" />

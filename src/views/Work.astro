@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import { t, type Lang } from '../i18n/ui';
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+---
+<Base lang={lang} title={t(lang, 'work.title')} description={t(lang, 'work.description')}>
+  <section class="wrap head">
+    <h1>{t(lang, 'work.title')}</h1>
+    <p class="lead measure">{t(lang, 'work.lead')}</p>
+  </section>
+  <section class="wrap"><WorkList lang={lang} /></section>
+</Base>
+<style>
+  .head { display: grid; gap: var(--ea-space-stack-md); padding-block: calc(var(--ea-space-section-gap) * 1.1) var(--ea-space-stack-lg); }
+  h1 { font-size: clamp(2.5rem, 8vw, var(--ea-font-size-display)); letter-spacing: -0.035em; }
+  .lead { font-size: var(--ea-font-size-lead); }
+</style>

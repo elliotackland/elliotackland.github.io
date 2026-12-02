@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import TokenName from '../components/TokenName.astro';
+import WorkList from '../components/WorkList.astro';
+import { site, href } from '../site.config';
+import { t, localize, type Lang } from '../i18n/ui';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const [p1a, p1b] = t(lang, 'p1.text').split('{base}');
+---
+<Base lang={lang}>
+  <section class="hero wrap">
+    <h1>Elliot Ackland</h1>
+    <TokenName />
+    <p class="lead measure">{t(lang, 'home.lead')}</p>
+    <p class="hint secondary measure">{t(lang, 'home.hint')}</p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="work-h">
+    <h2 id="work-h">{t(lang, 'home.work')}</h2>
+    <WorkList lang={lang} />
+  </section>
+
+  <section class="wrap block" aria-labelledby="approach-h">
+    <h2 id="approach-h">{t(lang, 'home.approach')}</h2>
+    <div class="principles">
+      <div>
+        <h3>{t(lang, 'p1.title')}</h3>
+        <p class="secondary"><code>color-action-background-selected</code> {p1a}<code>blue-525</code>{p1b}</p>
+      </div>
+      <div>
+        <h3>{t(lang, 'p2.title')}</h3>
+        <p class="secondary">{t(lang, 'p2.text')}</p>
+      </div>
+      <div>
+        <h3>{t(lang, 'p3.title')}</h3>
+        <p class="secondary">{t(lang, 'p3.text')}</p>
+      </div>
+      <div>
+        <h3>{t(lang, 'p4.title')}</h3>
+        <p class="secondary">{t(lang, 'p4.text')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="lab-h">
+    <h2 id="lab-h">{t(lang, 'home.lab')}</h2>
+    <p class="measure secondary">{t(lang, 'home.lab.text')}</p>
+    <p><a href={href(localize(lang, '/lab'))}>{t(lang, 'home.lab.link')}</a></p>
+  </section>
+
+  <section class="wrap block contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">{t(lang, 'home.contact')}</h2>
+    <p class="measure">{t(lang, 'home.contact.text')}</p>
+    <p><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--ea-space-stack-lg);
+    padding-block: calc(var(--ea-space-section-gap) * 1.1) 0;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 10vw, calc(var(--ea-font-size-display) * 1.25));
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .lead { font-size: var(--ea-font-size-lead); line-height: 1.5; }
+  .hint { font-size: var(--ea-font-size-small); }
+  .block {
+    margin-top: calc(var(--ea-space-section-gap) * 1.25);
+    display: grid;
+    gap: var(--ea-space-stack-lg);
+  }
+  h2 { font-size: var(--ea-font-size-heading); }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--ea-space-stack-lg) calc(var(--ea-space-stack-lg) * 1.25);
+  }
+  .principles > div {
+    display: grid;
+    gap: var(--ea-space-stack-sm);
+    align-content: start;
+    border-top: 1px solid var(--ea-color-border-strong);
+    padding-top: var(--ea-space-stack-md);
+  }
+  .principles h3 { font-size: var(--ea-font-size-lead); }
+  .mail { font-size: var(--ea-font-size-heading); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+</style>
