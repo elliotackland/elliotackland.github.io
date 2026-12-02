@@ -7,7 +7,7 @@ summary: How I rebuilt CrowdFarming's design system from the token layer up, so 
 role: Design System Designer, owner of the multibrand semantic token layer and the Figma component library
 team: 2 frontend engineers (CrowdFarming), 1 frontend engineer (Sngular), 1 system owner and governance lead, and me
 scope: Public web app and back office
-stack: Figma Variables, Style Dictionary, GitHub, CSS custom properties, Angular
+stack: Figma libraries, Style Dictionary, GitHub, CSS custom properties, Angular
 cover: /images/crowdfarming-app.webp
 coverAlt: The CrowdFarming web app on a phone, showing a listing of small produce boxes.
 ---
@@ -33,11 +33,13 @@ That split decided what went into the rebuild. Components still in use stayed; o
 The decision I'm proudest of is the token structure itself. Density is not a fixed set of values or a separate switch: it scales with screen size across four breakpoints, mobile, tablet, desktop and widescreen. The two products are the system's two brands, and each resolves its own spacing and sizing at every breakpoint in the semantic layer.
 
 <figure class="diagram">
-  <img src="/images/crowdfarming-diagram.webp" alt="Diagram: base tokens feed semantic tokens, which feed component tokens. Two modes, product and breakpoint, switch the semantic layer, and the breakpoint sets the density. The same components scale across mobile, tablet, desktop and widescreen." loading="lazy" />
-  <figcaption>Oliva's token architecture: three tiers, two modes.</figcaption>
+  <img src="/images/crowdfarming-diagram.webp" alt="Diagram: base tokens feed semantic tokens, which feed component tokens. Each product has its own Foundations library, swapped to change theme, and the breakpoint, part of each token's name, sets the density. The same components scale across mobile, tablet, desktop and widescreen." loading="lazy" />
+  <figcaption>Oliva's token architecture: three tiers, one Foundations library per product.</figcaption>
 </figure>
 
-Base tokens hold the raw options and are unpublished: designers never pick them directly, only through the semantic layer in Foundations. Semantic tokens name intent (surface, text, spacing) and take their values from two modes, product and breakpoint. Components only read semantic and component tokens, so they never need to know which product or screen size they are in.
+Base tokens hold the raw options and are unpublished: designers never pick them directly, only through the semantic layer in Foundations. Semantic tokens name intent (surface, text, spacing). Components only read semantic and component tokens, so they never need to know which product or screen size they are in.
+
+This was before Figma supported multiple modes. Each product had its own Foundations library with the same token names, so changing theme meant swapping the Foundations library: every component, wired to those names, updated at once. Breakpoints are part of the token name itself.
 
 That is what allows the higher density the data-heavy back office needs, without a second, compact set of components. Same components, same names, one library to maintain, and no fork to drift out of sync.
 
@@ -58,14 +60,14 @@ The namespace separates the two products (`olivads` and `olivabackds`), and spac
 
 Figma stays the source of truth, and the path to code is automated, so a token change in design reaches both products without anyone retyping a value.
 
-1. Tokens are defined as Figma Variables, with collections for base, semantic and component tokens, and modes for product and breakpoint.
+1. Tokens are defined in Figma, in one Foundations library per product, with base, semantic and component levels and the breakpoint in each name.
 2. They are exported to JSON and versioned in GitHub.
 3. Style Dictionary transforms them into CSS custom properties, one output per product.
 4. The Angular component library consumes those variables, so components never hold raw values.
 
 ## Rebuilding the Figma library
 
-I rebuilt the library on the new token structure with two rules: QA first, and semantic tokens only. Base tokens aren't even published to designers, so no component can reference a raw colour or base value. Switching product or breakpoint in Figma changes every component at once, exactly as it will in code.
+I rebuilt the library on the new token structure with two rules: QA first, and semantic tokens only. Base tokens aren't even published to designers, so no component can reference a raw colour or base value. Swapping the Foundations library in Figma re-themes every component at once, exactly as switching the CSS does in code.
 
 The rebuild was open to the whole design team rather than done behind closed doors. Designers could follow it, test components as they landed and give feedback through the workflow we had agreed together. Every semantic token is documented in Foundations with its name, value, sample and usage note, per breakpoint.
 

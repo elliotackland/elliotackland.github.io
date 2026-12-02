@@ -7,7 +7,7 @@ summary: Cómo reconstruí el sistema de diseño de CrowdFarming desde la capa d
 role: Diseñador del sistema de diseño, responsable de la capa semántica de tokens multimarca y de la librería de componentes en Figma
 team: 2 ingenieros frontend (CrowdFarming), 1 ingeniero frontend (Sngular), 1 responsable del sistema y de la gobernanza, y yo
 scope: Web pública y back office
-stack: Figma Variables, Style Dictionary, GitHub, CSS custom properties, Angular
+stack: Librerías de Figma, Style Dictionary, GitHub, CSS custom properties, Angular
 cover: /images/crowdfarming-app.webp
 coverAlt: La web de CrowdFarming en un móvil, con un listado de cajas pequeñas de fruta.
 ---
@@ -33,11 +33,13 @@ Esa división decidió qué entraba en la reconstrucción. Los componentes en us
 La decisión de la que estoy más orgulloso es la propia estructura de tokens. La densidad no es un juego fijo de valores ni un interruptor aparte: escala con el tamaño de pantalla en cuatro breakpoints, móvil, tablet, escritorio y pantalla ancha. Los dos productos son las dos marcas del sistema, y cada uno resuelve su propio espaciado y tamaño en cada breakpoint dentro de la capa semántica.
 
 <figure class="diagram">
-  <img src="/images/crowdfarming-diagram.webp" alt="Diagrama: los tokens base alimentan los tokens semánticos, que alimentan los tokens de componente. Dos modos, producto y breakpoint, cambian la capa semántica, y el breakpoint fija la densidad. Los mismos componentes escalan en móvil, tablet, escritorio y pantalla ancha." loading="lazy" />
-  <figcaption>La arquitectura de tokens de Oliva: tres niveles, dos modos (diagrama en inglés).</figcaption>
+  <img src="/images/crowdfarming-diagram.webp" alt="Diagrama: los tokens base alimentan los tokens semánticos, que alimentan los tokens de componente. Cada producto tiene su propia librería de Foundations, que se intercambia para cambiar de tema, y el breakpoint, que forma parte del nombre de cada token, fija la densidad. Los mismos componentes escalan en móvil, tablet, escritorio y pantalla ancha." loading="lazy" />
+  <figcaption>La arquitectura de tokens de Oliva: tres niveles, una librería de Foundations por producto (diagrama en inglés).</figcaption>
 </figure>
 
-Los tokens base contienen las opciones en bruto y no se publican: el equipo de diseño nunca los elige directamente, solo a través de la capa semántica en Foundations. Los tokens semánticos nombran la intención (superficie, texto, espaciado) y toman sus valores de dos modos, producto y breakpoint. Los componentes solo leen tokens semánticos y de componente, así que nunca necesitan saber en qué producto o tamaño de pantalla están.
+Los tokens base contienen las opciones en bruto y no se publican: el equipo de diseño nunca los elige directamente, solo a través de la capa semántica en Foundations. Los tokens semánticos nombran la intención (superficie, texto, espaciado). Los componentes solo leen tokens semánticos y de componente, así que nunca necesitan saber en qué producto o tamaño de pantalla están.
+
+Esto fue antes de que Figma admitiera varios modos. Cada producto tenía su propia librería de Foundations con los mismos nombres de token, así que cambiar de tema consistía en intercambiar la librería de Foundations: todos los componentes, conectados a esos nombres, se actualizaban a la vez. Los breakpoints forman parte del propio nombre del token.
 
 Eso es lo que permite la mayor densidad que necesita el back office, con tantos datos, sin un segundo juego de componentes compactos. Los mismos componentes, los mismos nombres, una sola librería que mantener y ninguna bifurcación que se desincronice.
 
@@ -58,14 +60,14 @@ El namespace separa los dos productos (`olivads` y `olivabackds`), y los tokens 
 
 Figma sigue siendo la fuente de verdad y el camino al código está automatizado, así que un cambio de token en diseño llega a los dos productos sin que nadie tenga que volver a escribir un valor.
 
-1. Los tokens se definen como Figma Variables, con colecciones para tokens base, semánticos y de componente, y modos para producto y breakpoint.
+1. Los tokens se definen en Figma, en una librería de Foundations por producto, con niveles base, semántico y de componente y el breakpoint en cada nombre.
 2. Se exportan a JSON y se versionan en GitHub.
 3. Style Dictionary los transforma en CSS custom properties, una salida por producto.
 4. La librería de componentes en Angular consume esas variables, así que los componentes nunca contienen valores fijos.
 
 ## Reconstruir la librería de Figma
 
-Reconstruí la librería sobre la nueva estructura de tokens con dos reglas: QA primero y solo tokens semánticos. Los tokens base ni siquiera se publican para el equipo de diseño, así que ningún componente puede usar un color o un valor base directamente. Cambiar de producto o de breakpoint en Figma cambia todos los componentes a la vez, igual que pasará en código.
+Reconstruí la librería sobre la nueva estructura de tokens con dos reglas: QA primero y solo tokens semánticos. Los tokens base ni siquiera se publican para el equipo de diseño, así que ningún componente puede usar un color o un valor base directamente. Intercambiar la librería de Foundations en Figma cambia el tema de todos los componentes a la vez, igual que cambiar el CSS en código.
 
 La reconstrucción estuvo abierta a todo el equipo de diseño, no se hizo a puerta cerrada. El equipo podía seguirla, probar los componentes a medida que llegaban y dar feedback a través del flujo que habíamos acordado. Cada token semántico está documentado en Foundations con su nombre, valor, muestra y nota de uso, por breakpoint.
 
