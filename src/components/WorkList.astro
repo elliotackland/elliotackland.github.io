@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import { href } from '../site.config';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<ul class="work">
+  {work.map((item) => (
+    <li>
+      <a class="row" href={href(`/work/${item.id}`)}>
+        <div class="text">
+          <p class="client">{item.data.client}</p>
+          <h3>{item.data.title}</h3>
+          <p class="secondary">{item.data.summary}</p>
+        </div>
+        <img src={item.data.cover} alt="" loading="lazy" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .work {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ea-color-border-strong);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: var(--ea-space-stack-lg);
+    align-items: center;
+    padding-block: var(--ea-space-row-padding);
+    border-bottom: 1px solid var(--ea-color-border-default);
+    text-decoration: none;
+    color: inherit;
+  }
+  .row:hover h3 { color: var(--ea-color-annotation-default); }
+  .text { display: grid; gap: var(--ea-space-stack-sm); max-width: 38rem; }
+  .client { font-size: var(--ea-font-size-small); }
+  h3 { font-size: var(--ea-font-size-heading); }
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--ea-color-surface-sunken);
+  }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr; }
+    img { order: -1; }
+  }
+</style>

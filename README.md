@@ -1,42 +1,39 @@
-# elliotackland
+# elliotackland.com
 
-    
-> Material Design Lite being introduced
+Portfolio site built with [Astro](https://astro.build). It runs on its own design tokens: JSON in `tokens/`, turned into CSS by Style Dictionary (`scripts/build-tokens.mjs`). Base tokens are used for resolution only and never published to the CSS.
 
+## Run locally
 
-This project is all about recycling and renewing skills to meet current market requirements.
+```bash
+npm install
+npm run dev        # builds tokens, then starts http://localhost:4321
+```
 
+## Edit content
 
-## Install Packages
+- Case studies: `src/content/work/*.md` (frontmatter = the facts table at the top of each page)
+- Email, LinkedIn: `src/site.config.ts` (replace the placeholders before publishing)
+- Lab items: `src/pages/lab.astro`
+- About: `src/pages/about.astro`
+- Summary for AI assistants: `public/llms.txt`
+- Images: `public/images/`
 
-After cloning the project to your computer run the following command in your terminal to install all required node and bower packages.
+## Tokens
 
-	1.  npm install && bower install
+| File | Becomes |
+| --- | --- |
+| `tokens/base/*.json` | Not published (resolution only) |
+| `tokens/semantic/light.json`, `dark.json` | `--ea-color-*` per theme |
+| `tokens/semantic/comfortable.json`, `compact.json` | `--ea-space-*`, `--ea-font-*` per density |
 
+Run `npm run tokens` after editing any token file.
 
-## Start
+## Deploy to Vercel
 
-	gulp
+1. Push this folder to a new GitHub repository.
+2. In Vercel, choose **Add New → Project**, import the repository. Vercel detects Astro; keep the defaults (build `npm run build`, output `dist`).
+3. Add your domain under **Settings → Domains**, and update `site` in `astro.config.mjs` to match.
 
-## Build
+## Deploy to GitHub Pages instead
 
-Create a deployment build with the following commands:
-
-	gulp build
-
-
-## Features
-
-- Uglify: Minification js
-- Cssnano: Minification css
-- BrowserSync
-- Gulp Sass: Converts sass to css
-- Nunjucks: Templating
-
-## How to use
-
-Precompiled JS, SCSS and image files are in the app/assets folder and compile to dist.  All other files including HTML/Nunjucks (layouts, pages, partials) are in app.  BrowserSync runs from app and serves as the "Dist" folder for client-side apps.
-
-
-## To Do
-- more testing
+Use the official Astro action (`withastro/action`) and set `site` (and `base` if it isn't a user site) in `astro.config.mjs`.

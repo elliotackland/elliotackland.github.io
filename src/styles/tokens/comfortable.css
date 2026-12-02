@@ -1,0 +1,19 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root, [data-density="comfortable"] {
+  --ea-space-page-padding: 1.5rem;
+  --ea-space-section-gap: 8rem;
+  --ea-space-stack-sm: 0.75rem;
+  --ea-space-stack-md: 1.5rem;
+  --ea-space-stack-lg: 3rem;
+  --ea-space-row-padding: 2rem;
+  --ea-font-size-small: 0.875rem;
+  --ea-font-size-body: 1.125rem;
+  --ea-font-size-lead: 1.3125rem;
+  --ea-font-size-heading: 2.125rem;
+  --ea-font-size-display: 4rem;
+  --ea-font-family-text: 'Schibsted Grotesk', system-ui, sans-serif;
+  --ea-font-family-code: 'IBM Plex Mono', ui-monospace, monospace;
+}

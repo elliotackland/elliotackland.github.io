@@ -1,0 +1,89 @@
+@import '@fontsource/schibsted-grotesk/400.css';
+@import '@fontsource/schibsted-grotesk/500.css';
+@import '@fontsource/schibsted-grotesk/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import './tokens/light.css';
+@import './tokens/dark.css';
+@import './tokens/comfortable.css';
+@import './tokens/compact.css';
+
+/* Everything below reads semantic tokens only (--ea-*). No raw values for colour or spacing. */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-theme='dark'] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--ea-color-surface-default);
+  color: var(--ea-color-content-primary);
+  font-family: var(--ea-font-family-text);
+  font-size: var(--ea-font-size-body);
+  line-height: 1.55;
+  font-feature-settings: 'ss01';
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--ea-color-annotation-default);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--ea-color-annotation-default); }
+
+:focus-visible {
+  outline: 2px solid var(--ea-color-annotation-default);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+code, .code {
+  font-family: var(--ea-font-family-code);
+  font-size: 0.88em;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; text-wrap: pretty; }
+
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--ea-space-page-padding);
+}
+
+.measure { max-width: 40rem; }
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: var(--ea-space-page-padding);
+  top: var(--ea-space-stack-sm);
+  background: var(--ea-color-surface-raised);
+  padding: var(--ea-space-stack-sm);
+  z-index: 10;
+}
+
+.secondary { color: var(--ea-color-content-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

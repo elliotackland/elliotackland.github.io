@@ -1,0 +1,182 @@
+---
+import '../styles/global.css';
+import { site, href } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'Elliot Ackland, design systems architect in Madrid. Multibrand token systems, governance and documentation, now connected to AI.' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name}, ${site.role}`;
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Work', path: '/work' },
+  { label: 'Lab', path: '/lab' },
+  { label: 'About', path: '/about' },
+];
+const isCurrent = (p: string) => path.startsWith(p);
+---
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, theme, density;
+        try { theme = localStorage.getItem('ea-theme'); density = localStorage.getItem('ea-density'); } catch (e) {}
+        if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = theme;
+        d.dataset.density = density || 'comfortable';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="wordmark" href={href('/')}>Elliot Ackland</a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={href(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+            <li><a href={`mailto:${site.email}`}>Contact</a></li>
+          </ul>
+        </nav>
+        <div class="modes" aria-label="Display modes">
+          <div class="switch" role="group" aria-label="Theme">
+            <button type="button" data-set="theme" data-value="light">Light</button>
+            <button type="button" data-set="theme" data-value="dark">Dark</button>
+          </div>
+          <div class="switch" role="group" aria-label="Density">
+            <button type="button" data-set="density" data-value="comfortable">Comfortable</button>
+            <button type="button" data-set="density" data-value="compact">Compact</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <p>
+          This site runs on its own token system: four token sets (light, dark, comfortable, compact)
+          generated with Style Dictionary. Base tokens are never published to the CSS.
+        </p>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        function sync() {
+          document.querySelectorAll('[data-set]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(d.dataset[b.dataset.set] === b.dataset.value));
+          });
+          document.dispatchEvent(new CustomEvent('ea:modes'));
+        }
+        document.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-set]');
+          if (!b) return;
+          d.dataset[b.dataset.set] = b.dataset.value;
+          try { localStorage.setItem('ea-' + b.dataset.set, b.dataset.value); } catch (err) {}
+          sync();
+        });
+        sync();
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--ea-color-border-default);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ea-space-stack-sm) var(--ea-space-stack-lg);
+    padding-block: var(--ea-space-stack-md);
+  }
+  .wordmark {
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  nav ul, .foot ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ea-space-stack-md);
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ea-color-content-secondary);
+  }
+  nav a:hover, nav a[aria-current='page'] {
+    color: var(--ea-color-content-primary);
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--ea-color-annotation-default);
+  }
+  .modes {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ea-space-stack-sm);
+  }
+  .switch {
+    display: inline-flex;
+    border: 1px solid var(--ea-color-border-strong);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .switch button {
+    font: inherit;
+    font-size: var(--ea-font-size-small);
+    color: var(--ea-color-content-secondary);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.2em 0.8em;
+    cursor: pointer;
+  }
+  .switch button[aria-pressed='true'] {
+    background: var(--ea-color-content-primary);
+    color: var(--ea-color-surface-default);
+  }
+  .site-footer {
+    margin-top: var(--ea-space-section-gap);
+    border-top: 1px solid var(--ea-color-border-default);
+    font-size: var(--ea-font-size-small);
+    color: var(--ea-color-content-secondary);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--ea-space-stack-md);
+    padding-block: var(--ea-space-stack-lg);
+  }
+  .foot p { max-width: 36rem; }
+  @media (max-width: 720px) {
+    .modes { margin-left: 0; }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+// The hero's token name. Theme and density segments follow the switches in the header,
+// the same way a semantic token name carries its mode.
+const parts = [
+  { key: 'namespace', label: 'namespace', value: 'ackland' },
+  { key: 'theme', label: 'theme', value: 'light', live: 'theme' },
+  { key: 'density', label: 'density', value: 'comfortable', live: 'density' },
+  { key: 'category', label: 'category', value: 'design-systems' },
+  { key: 'role', label: 'role', value: 'architect' },
+];
+---
+<figure class="token" aria-label="Elliot's role written as a design token name">
+  <p class="name code">
+    {parts.map((p, i) => (
+      <Fragment>
+        <span class="seg" data-live={p.live}>
+          <span class="val">{p.value}</span>
+          <span class="label" aria-hidden="true">{p.label}</span>
+        </span>
+        {i < parts.length - 1 && <span class="dash" aria-hidden="true">-</span>}
+      </Fragment>
+    ))}
+  </p>
+</figure>
+
+<script is:inline>
+  (function () {
+    function update() {
+      var d = document.documentElement;
+      document.querySelectorAll('.token [data-live]').forEach(function (s) {
+        s.querySelector('.val').textContent = d.dataset[s.dataset.live];
+      });
+    }
+    document.addEventListener('ea:modes', update);
+    update();
+  })();
+</script>
+
+<style>
+  .token { margin: 0; }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: var(--ea-space-stack-md);
+    font-size: clamp(var(--ea-font-size-lead), 2.6vw, var(--ea-font-size-heading));
+    line-height: 1.2;
+  }
+  .seg {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .val {
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--ea-color-annotation-default);
+    position: relative;
+  }
+  /* redline end ticks, like a measurement in a spec */
+  .val::before, .val::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 2px;
+    height: 8px;
+    background: var(--ea-color-annotation-default);
+  }
+  .val::before { left: 0; }
+  .val::after { right: 0; }
+  .seg[data-live] .val { font-weight: 500; }
+  .label {
+    font-family: var(--ea-font-family-text);
+    font-size: var(--ea-font-size-small);
+    color: var(--ea-color-annotation-default);
+  }
+  .dash { color: var(--ea-color-content-secondary); }
+</style>

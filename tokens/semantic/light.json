@@ -1,0 +1,20 @@
+{
+  "color": {
+    "surface": {
+      "default": { "$value": "{base.color.sage.50}" },
+      "raised":  { "$value": "{base.color.white}" },
+      "sunken":  { "$value": "{base.color.sage.100}" }
+    },
+    "content": {
+      "primary":   { "$value": "{base.color.sage.950}" },
+      "secondary": { "$value": "{base.color.sage.500}" }
+    },
+    "border": {
+      "default": { "$value": "{base.color.sage.200}" },
+      "strong":  { "$value": "{base.color.sage.300}" }
+    },
+    "annotation": {
+      "default": { "$value": "{base.color.redline.500}" }
+    }
+  }
+}

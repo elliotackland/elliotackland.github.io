@@ -1,0 +1,25 @@
+{
+  "space": {
+    "page":    { "padding": { "$value": "{base.space.16}" } },
+    "section": { "gap":     { "$value": "{base.space.64}" } },
+    "stack":   {
+      "sm": { "$value": "{base.space.8}" },
+      "md": { "$value": "{base.space.16}" },
+      "lg": { "$value": "{base.space.32}" }
+    },
+    "row": { "padding": { "$value": "{base.space.16}" } }
+  },
+  "font": {
+    "size": {
+      "small":   { "$value": "{base.font.size.14}" },
+      "body":    { "$value": "{base.font.size.16}" },
+      "lead":    { "$value": "{base.font.size.18}" },
+      "heading": { "$value": "{base.font.size.26}" },
+      "display": { "$value": "{base.font.size.48}" }
+    },
+    "family": {
+      "text": { "$value": "{base.font.family.sans}" },
+      "code": { "$value": "{base.font.family.mono}" }
+    }
+  }
+}
