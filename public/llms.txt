@@ -4,7 +4,7 @@
 
 ## Case studies
 
-- [CrowdFarming, Oliva DS](https://elliotackland.github.io/work/crowdfarming): owned the multibrand semantic token layer and the Figma component library. Density follows product (public web app or back office) and breakpoint, so one library serves a consumer app and a data-heavy back office. Base tokens are unpublished; naming like olivads-light-color-action-content-primary-default.
+- [CrowdFarming, Oliva DS](https://elliotackland.github.io/work/crowdfarming): owned the multibrand semantic token layer and the Figma component library. Density scales with screen size across four breakpoints (mobile, tablet, desktop, widescreen), so one library serves a consumer web app and a data-heavy back office. Base tokens are unpublished; naming like olivads-light-color-action-content-primary-default.
 - [Banco Sabadell, Galatea](https://elliotackland.github.io/work/sabadell): designed the three-level token architecture (base, semantic, component-specific) with light and dark mode across four breakpoints, set up the Style Dictionary token engine (JSON to CSS), and wrote the Foundations documentation. Public reference: https://www.sngular.com/es/casos-de-exito/17/innovacion-en-la-gestion-del-diseno-y-la-coherencia
 - [Banco Santander, Flame](https://elliotackland.github.io/work/santander): 2021 to 2024 in the global Flame DS team. Defined and rolled out a federated governance model for a shared Core component catalogue across Spain, Argentina, the UK, Portugal, Brazil and Poland; generated and distributed web (CSS) and mobile (flat JSON) token packages; documented in Frontify; quality liaison with development in Storybook.
 

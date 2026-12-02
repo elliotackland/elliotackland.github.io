@@ -1,5 +1,5 @@
 ---
-title: One token system, two densities
+title: One token system, density that scales
 client: CrowdFarming
 system: Oliva DS
 order: 1
@@ -28,18 +28,18 @@ Before building anything, we audited the foundations and component libraries of 
 
 That split decided what went into the rebuild. Components still in use stayed; one-off "snowflakes" were either absorbed into a core pattern or left local. It kept the new system small and honest about what it actually had to support.
 
-## The key decision: density follows product and breakpoint
+## The key decision: density that scales with the screen
 
-The decision I'm proudest of is the token structure itself. The two products are the system's two brands, and density is not a separate switch: it is built into each product's values at each breakpoint. So instead of a second, compact set of components for the back office, the semantic layer resolves the right spacing and sizing for whichever product and screen size it is in.
+The decision I'm proudest of is the token structure itself. Density is not a fixed set of values or a separate switch: it scales with screen size across four breakpoints, mobile, tablet, desktop and widescreen. The two products are the system's two brands, and each resolves its own spacing and sizing at every breakpoint in the semantic layer.
 
 <figure class="diagram">
-  <img src="/images/crowdfarming-diagram.webp" alt="Diagram: base tokens feed semantic tokens, which feed component tokens. Two modes, product and breakpoint, switch the semantic layer. The same components serve the public web app with comfortable spacing and the back office with compact, data-heavy spacing." loading="lazy" />
+  <img src="/images/crowdfarming-diagram.webp" alt="Diagram: base tokens feed semantic tokens, which feed component tokens. Two modes, product and breakpoint, switch the semantic layer, and the breakpoint sets the density. The same components scale across mobile, tablet, desktop and widescreen." loading="lazy" />
   <figcaption>Oliva's token architecture: three tiers, two modes.</figcaption>
 </figure>
 
 Base tokens hold the raw options and are unpublished: designers never pick them directly, only through the semantic layer in Foundations. Semantic tokens name intent (surface, text, spacing) and take their values from two modes, product and breakpoint. Components only read semantic and component tokens, so they never need to know which product or screen size they are in.
 
-The back office is data-heavy, so its values are more compact: tighter spacing and sizing that fit more rows and fields on screen. The public web app keeps a more comfortable rhythm. Same components, same names, one library to maintain, and no fork to drift out of sync.
+That is what allows the higher density the data-heavy back office needs, without a second, compact set of components. Same components, same names, one library to maintain, and no fork to drift out of sync.
 
 ### A name that carries its context
 

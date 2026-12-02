@@ -1,5 +1,5 @@
 ---
-title: Un sistema de tokens, dos densidades
+title: Un sistema de tokens, una densidad que escala
 client: CrowdFarming
 system: Oliva DS
 order: 1
@@ -28,18 +28,18 @@ Antes de construir nada, auditamos las foundations y las librerías de component
 
 Esa división decidió qué entraba en la reconstrucción. Los componentes en uso se quedaron; los "snowflakes" puntuales se integraron en un patrón core o se quedaron como locales. Así el nuevo sistema fue pequeño y honesto con lo que de verdad tenía que soportar.
 
-## La decisión clave: la densidad depende del producto y del breakpoint
+## La decisión clave: una densidad que escala con la pantalla
 
-La decisión de la que estoy más orgulloso es la propia estructura de tokens. Los dos productos son las dos marcas del sistema, y la densidad no es un interruptor aparte: está integrada en los valores de cada producto en cada breakpoint. Así, en lugar de un segundo juego de componentes compactos para el back office, la capa semántica resuelve el espaciado y el tamaño adecuados para el producto y el tamaño de pantalla en que se encuentre.
+La decisión de la que estoy más orgulloso es la propia estructura de tokens. La densidad no es un juego fijo de valores ni un interruptor aparte: escala con el tamaño de pantalla en cuatro breakpoints, móvil, tablet, escritorio y pantalla ancha. Los dos productos son las dos marcas del sistema, y cada uno resuelve su propio espaciado y tamaño en cada breakpoint dentro de la capa semántica.
 
 <figure class="diagram">
-  <img src="/images/crowdfarming-diagram.webp" alt="Diagrama: los tokens base alimentan los tokens semánticos, que alimentan los tokens de componente. Dos modos, producto y breakpoint, cambian la capa semántica. Los mismos componentes sirven a la web pública con espaciado cómodo y al back office con espaciado compacto." loading="lazy" />
+  <img src="/images/crowdfarming-diagram.webp" alt="Diagrama: los tokens base alimentan los tokens semánticos, que alimentan los tokens de componente. Dos modos, producto y breakpoint, cambian la capa semántica, y el breakpoint fija la densidad. Los mismos componentes escalan en móvil, tablet, escritorio y pantalla ancha." loading="lazy" />
   <figcaption>La arquitectura de tokens de Oliva: tres niveles, dos modos (diagrama en inglés).</figcaption>
 </figure>
 
 Los tokens base contienen las opciones en bruto y no se publican: el equipo de diseño nunca los elige directamente, solo a través de la capa semántica en Foundations. Los tokens semánticos nombran la intención (superficie, texto, espaciado) y toman sus valores de dos modos, producto y breakpoint. Los componentes solo leen tokens semánticos y de componente, así que nunca necesitan saber en qué producto o tamaño de pantalla están.
 
-El back office maneja muchos datos, así que sus valores son más compactos: espaciados y tamaños más ajustados para que quepan más filas y campos en pantalla. La web pública mantiene un ritmo más cómodo. Los mismos componentes, los mismos nombres, una sola librería que mantener y ninguna bifurcación que se desincronice.
+Eso es lo que permite la mayor densidad que necesita el back office, con tantos datos, sin un segundo juego de componentes compactos. Los mismos componentes, los mismos nombres, una sola librería que mantener y ninguna bifurcación que se desincronice.
 
 ### Un nombre que lleva su contexto
 
