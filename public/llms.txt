@@ -17,7 +17,6 @@
 
 - Agentic design system as a starting point for many project types (in progress).
 - RAG over design system documentation (exploring).
-- Figma to Angular plugin (in progress).
 
 - Spanish version of the site: https://elliotackland.github.io/es/
 
