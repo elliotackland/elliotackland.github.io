@@ -11,10 +11,12 @@ npm run dev        # builds tokens, then starts http://localhost:4321
 
 ## Edit content
 
-- Case studies: `src/content/work/*.md` (frontmatter = the facts table at the top of each page)
+- Case studies: `src/content/work/en/*.md` and `src/content/work/es/*.md` (same file names; frontmatter = the facts table at the top of each page)
+- Interface text in both languages: `src/i18n/ui.ts`
+- Page layouts shared by both languages: `src/views/`
 - Email, LinkedIn: `src/site.config.ts` (replace the placeholders before publishing)
-- Lab items: `src/pages/lab.astro`
-- About: `src/pages/about.astro`
+- Lab items: `src/views/Lab.astro`
+- About: `src/views/About.astro`
 - Summary for AI assistants: `public/llms.txt`
 - Images: `public/images/`
 
@@ -27,6 +29,10 @@ npm run dev        # builds tokens, then starts http://localhost:4321
 | `tokens/semantic/comfortable.json`, `compact.json` | `--ea-space-*`, `--ea-font-*` per density |
 
 Run `npm run tokens` after editing any token file.
+
+## Languages
+
+English lives at `/`, Spanish at `/es/`. The EN / ES switch in the header links each page to its translation.
 
 ## Deploy to Vercel
 

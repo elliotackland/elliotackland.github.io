@@ -19,6 +19,8 @@
 - RAG over design system documentation (exploring).
 - Figma to Angular plugin (in progress).
 
+- Spanish version of the site: https://elliotackland.github.io/es/
+
 ## Contact
 
 - About: https://elliotackland.github.io/about
