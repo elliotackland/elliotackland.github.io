@@ -1,5 +1,5 @@
 ---
-title: Un sistema de tokens, una densidad que escala
+title: Dos productos, un sistema de diseño
 client: CrowdFarming
 system: Oliva DS
 order: 1
@@ -7,7 +7,7 @@ summary: Cómo reconstruí el sistema de diseño de CrowdFarming desde la capa d
 role: Diseñador del sistema de diseño, responsable de la capa semántica de tokens multimarca y de la librería de componentes en Figma
 team: 2 ingenieros frontend (CrowdFarming), 1 ingeniero frontend (Sngular), 1 responsable del sistema y de la gobernanza, y yo
 scope: Web pública y back office
-stack: Librerías de Figma, Style Dictionary, GitHub, CSS custom properties, Angular
+stack: Librerías de Figma, Style Dictionary, GitHub, CSS custom properties
 cover: /images/crowdfarming-app.webp
 coverAlt: La web de CrowdFarming en un móvil, con un listado de cajas pequeñas de fruta.
 ---
@@ -20,7 +20,7 @@ La restricción importaba tanto como el objetivo. La reconstrucción no podía f
 
 ## Mi rol
 
-Fui responsable de principio a fin de dos piezas: la **capa semántica de tokens multimarca** y la **librería de componentes en Figma**. La auditoría, los principios de diseño, el flujo de trabajo y el modelo de contribución los definimos con el equipo. La gobernanza la lideró el responsable del sistema, Sngular construyó el token engine y los ingenieros frontend de CrowdFarming construyeron la librería en Angular, todo a partir de mi estructura de tokens.
+Fui responsable de principio a fin de dos piezas: la **capa semántica de tokens multimarca** y la **librería de componentes en Figma**. La auditoría, los principios de diseño, el flujo de trabajo y el modelo de contribución los definimos con el equipo. La gobernanza la lideró el responsable del sistema, y Sngular construyó el token engine a partir de mi estructura de tokens.
 
 ## Descubrimiento: ¿core o local?
 
@@ -63,7 +63,7 @@ Figma sigue siendo la fuente de verdad y el camino al código está automatizado
 1. Los tokens se definen en Figma, en una librería de Foundations por producto, con niveles base, semántico y de componente y el breakpoint en cada nombre.
 2. Se exportan a JSON y se versionan en GitHub.
 3. Style Dictionary los transforma en CSS custom properties, una salida por producto.
-4. La librería de componentes en Angular consume esas variables, así que los componentes nunca contienen valores fijos.
+4. Los componentes en código consumen esas variables, así que nunca contienen valores fijos.
 
 ## Reconstruir la librería de Figma
 

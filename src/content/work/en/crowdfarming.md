@@ -1,5 +1,5 @@
 ---
-title: One token system, density that scales
+title: Two products, one design system
 client: CrowdFarming
 system: Oliva DS
 order: 1
@@ -7,7 +7,7 @@ summary: How I rebuilt CrowdFarming's design system from the token layer up, so 
 role: Design System Designer, owner of the multibrand semantic token layer and the Figma component library
 team: 2 frontend engineers (CrowdFarming), 1 frontend engineer (Sngular), 1 system owner and governance lead, and me
 scope: Public web app and back office
-stack: Figma libraries, Style Dictionary, GitHub, CSS custom properties, Angular
+stack: Figma libraries, Style Dictionary, GitHub, CSS custom properties
 cover: /images/crowdfarming-app.webp
 coverAlt: The CrowdFarming web app on a phone, showing a listing of small produce boxes.
 ---
@@ -20,7 +20,7 @@ The constraint mattered as much as the goal. The rebuild could not freeze delive
 
 ## My role
 
-I owned two things end to end: the **multibrand semantic token layer** and the **Figma component library**. The audit, design principles, workflow and contribution model were shaped together with the team. Governance was led by the system owner, Sngular built the token engine, and CrowdFarming's frontend engineers built the Angular library, all from my token structure.
+I owned two things end to end: the **multibrand semantic token layer** and the **Figma component library**. The audit, design principles, workflow and contribution model were shaped together with the team. Governance was led by the system owner, and Sngular built the token engine from my token structure.
 
 ## Discovery: core or local?
 
@@ -63,7 +63,7 @@ Figma stays the source of truth, and the path to code is automated, so a token c
 1. Tokens are defined in Figma, in one Foundations library per product, with base, semantic and component levels and the breakpoint in each name.
 2. They are exported to JSON and versioned in GitHub.
 3. Style Dictionary transforms them into CSS custom properties, one output per product.
-4. The Angular component library consumes those variables, so components never hold raw values.
+4. Components in code consume those variables, so they never hold raw values.
 
 ## Rebuilding the Figma library
 
