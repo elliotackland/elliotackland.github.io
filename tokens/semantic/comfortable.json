@@ -1,25 +1,60 @@
 {
   "space": {
-    "page":    { "padding": { "$value": "{base.space.24}" } },
-    "section": { "gap":     { "$value": "{base.space.128}" } },
-    "stack":   {
-      "sm": { "$value": "{base.space.12}" },
-      "md": { "$value": "{base.space.24}" },
-      "lg": { "$value": "{base.space.48}" }
+    "page": {
+      "padding": {
+        "$value": "{base.space.24}"
+      }
     },
-    "row": { "padding": { "$value": "{base.space.32}" } }
+    "section": {
+      "gap": {
+        "$value": "{base.space.128}"
+      }
+    },
+    "stack": {
+      "sm": {
+        "$value": "{base.space.12}"
+      },
+      "md": {
+        "$value": "{base.space.24}"
+      },
+      "lg": {
+        "$value": "{base.space.48}"
+      }
+    },
+    "row": {
+      "padding": {
+        "$value": "{base.space.32}"
+      }
+    }
   },
   "font": {
     "size": {
-      "small":   { "$value": "{base.font.size.14}" },
-      "body":    { "$value": "{base.font.size.18}" },
-      "lead":    { "$value": "{base.font.size.21}" },
-      "heading": { "$value": "{base.font.size.34}" },
-      "display": { "$value": "{base.font.size.64}" }
+      "small": {
+        "$value": "{base.font.size.14}"
+      },
+      "body": {
+        "$value": "{base.font.size.18}"
+      },
+      "lead": {
+        "$value": "{base.font.size.21}"
+      },
+      "heading": {
+        "$value": "{base.font.size.34}"
+      },
+      "display": {
+        "$value": "{base.font.size.64}"
+      }
     },
     "family": {
-      "text": { "$value": "{base.font.family.sans}" },
-      "code": { "$value": "{base.font.family.mono}" }
+      "text": {
+        "$value": "{base.font.family.sans}"
+      },
+      "code": {
+        "$value": "{base.font.family.mono}"
+      },
+      "display": {
+        "$value": "{base.font.family.serif}"
+      }
     }
   }
 }

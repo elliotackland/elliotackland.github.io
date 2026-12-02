@@ -64,8 +64,7 @@ const [p1a, p1b] = t(lang, 'p1.text').split('{base}');
   }
   h1 {
     font-size: clamp(2.75rem, 10vw, calc(var(--ea-font-size-display) * 1.25));
-    letter-spacing: -0.04em;
-    line-height: 1;
+    line-height: 1.05;
   }
   .lead { font-size: var(--ea-font-size-lead); line-height: 1.5; }
   .hint { font-size: var(--ea-font-size-small); }
@@ -88,5 +87,5 @@ const [p1a, p1b] = t(lang, 'p1.text').split('{base}');
     padding-top: var(--ea-space-stack-md);
   }
   .principles h3 { font-size: var(--ea-font-size-lead); }
-  .mail { font-size: var(--ea-font-size-heading); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .mail { font-size: var(--ea-font-size-heading); font-family: var(--ea-font-family-display); overflow-wrap: anywhere; }
 </style>

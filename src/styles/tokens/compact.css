@@ -14,6 +14,7 @@
   --ea-font-size-lead: 1.125rem;
   --ea-font-size-heading: 1.625rem;
   --ea-font-size-display: 3rem;
-  --ea-font-family-text: 'Schibsted Grotesk', system-ui, sans-serif;
+  --ea-font-family-text: Avenir, 'Avenir Next', 'Nunito Sans', 'Helvetica Neue', Arial, sans-serif;
   --ea-font-family-code: 'IBM Plex Mono', ui-monospace, monospace;
+  --ea-font-family-display: 'Playfair Display', Georgia, serif;
 }

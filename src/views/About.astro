@@ -76,7 +76,7 @@ const skills = lang === 'es' ? skillsEs : skillsEn;
 </Base>
 <style>
   .head { display: grid; gap: var(--ea-space-stack-lg); padding-top: calc(var(--ea-space-section-gap) * 1.1); }
-  h1 { font-size: clamp(2.5rem, 8vw, var(--ea-font-size-display)); letter-spacing: -0.035em; }
+  h1 { font-size: clamp(2.5rem, 8vw, var(--ea-font-size-display)); }
   .bio { display: grid; gap: var(--ea-space-stack-md); }
   .lead { font-size: var(--ea-font-size-lead); }
   .block { margin-top: var(--ea-space-section-gap); display: grid; gap: var(--ea-space-stack-md); }
@@ -89,7 +89,7 @@ const skills = lang === 'es' ? skillsEs : skillsEn;
     padding-block: var(--ea-space-stack-md);
     border-bottom: 1px solid var(--ea-color-border-default);
   }
-  .name { font-weight: 500; }
+  .name { font-weight: 600; }
   .skills { margin: 0; padding-left: 1.2em; columns: 2 16rem; column-gap: var(--ea-space-stack-lg); }
   .skills li { margin-bottom: var(--ea-space-stack-sm); break-inside: avoid; }
   @media (max-width: 600px) { .list li { grid-template-columns: 1fr; gap: 0.2rem; } }

@@ -1,6 +1,7 @@
-@import '@fontsource/schibsted-grotesk/400.css';
-@import '@fontsource/schibsted-grotesk/500.css';
-@import '@fontsource/schibsted-grotesk/700.css';
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/nunito-sans/400.css';
+@import '@fontsource/nunito-sans/600.css';
+@import '@fontsource/nunito-sans/700.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 @import './tokens/light.css';
@@ -27,7 +28,6 @@ body {
   font-family: var(--ea-font-family-text);
   font-size: var(--ea-font-size-body);
   line-height: 1.55;
-  font-feature-settings: 'ss01';
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -53,9 +53,10 @@ code, .code {
 }
 
 h1, h2, h3 {
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-family: var(--ea-font-family-display);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
   margin: 0;
   text-wrap: balance;
 }
