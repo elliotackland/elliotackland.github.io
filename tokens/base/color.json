@@ -13,7 +13,7 @@
         "900": { "$value": "#121715", "$type": "color" },
         "950": { "$value": "#16201C", "$type": "color" }
       },
-      "pink": {
+      "magenta": {
         "300": { "$value": "#FF7AAC", "$type": "color" },
         "500": { "$value": "#C21C5F", "$type": "color" }
       },

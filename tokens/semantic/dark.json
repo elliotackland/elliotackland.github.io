@@ -14,7 +14,7 @@
       "strong":  { "$value": "{base.color.grey.700}" }
     },
     "annotation": {
-      "default": { "$value": "{base.color.pink.300}" }
+      "default": { "$value": "{base.color.magenta.300}" }
     }
   }
 }
