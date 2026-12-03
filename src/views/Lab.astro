@@ -63,13 +63,16 @@ const items = lang === 'es' ? itemsEs : itemsEn;
   .lead { font-size: var(--ea-font-size-lead); }
   .items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ea-color-border-strong); }
   .items li { display: grid; gap: var(--ea-space-stack-sm); padding-block: var(--ea-space-row-padding); border-bottom: 1px solid var(--ea-color-border-default); }
-  .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ea-space-stack-md); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ea-space-stack-md); }
   h2 { font-size: var(--ea-font-size-heading); }
   .status {
     font-size: var(--ea-font-size-small);
     color: var(--ea-color-annotation-default);
     border: 1px solid currentColor;
     border-radius: 999px;
-    padding: 0.05em 0.7em;
+    padding: 0.15em 0.7em;
+    line-height: 1.3;
+    white-space: nowrap;
+    transform: translateY(0.1em);
   }
 </style>
