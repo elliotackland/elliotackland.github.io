@@ -54,7 +54,6 @@ const esPath = switchLang(path, 'es');
             {nav.map((item) => (
               <li><a href={href(localize(lang, item.path))} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a></li>
             ))}
-            <li><a href={`mailto:${site.email}`}>{t(lang, 'nav.contact')}</a></li>
           </ul>
         </nav>
         <div class="tools">
