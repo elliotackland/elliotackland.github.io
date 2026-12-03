@@ -2,7 +2,7 @@
 export const site = {
   name: 'Elliot Ackland',
   role: 'Design systems architect',
-  location: 'Madrid',
+  location: 'Valencia',
   email: 'elliotackland@gmail.com',
   linkedin: 'https://www.linkedin.com/in/elliot-ackland/',
   github: 'https://github.com/elliotackland',
