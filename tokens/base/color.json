@@ -1,7 +1,7 @@
 {
   "base": {
     "color": {
-      "sage": {
+      "grey": {
         "50":  { "$value": "#F3F4F1", "$type": "color" },
         "100": { "$value": "#E6E9E4", "$type": "color" },
         "200": { "$value": "#D5D9D3", "$type": "color" },
@@ -13,7 +13,7 @@
         "900": { "$value": "#121715", "$type": "color" },
         "950": { "$value": "#16201C", "$type": "color" }
       },
-      "redline": {
+      "pink": {
         "300": { "$value": "#FF7AAC", "$type": "color" },
         "500": { "$value": "#C21C5F", "$type": "color" }
       },
