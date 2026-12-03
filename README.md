@@ -17,7 +17,6 @@ npm run dev        # builds tokens, then starts http://localhost:4321
 - Email, LinkedIn: `src/site.config.ts` (replace the placeholders before publishing)
 - Lab items: `src/views/Lab.astro`
 - About: `src/views/About.astro`
-- Summary for AI assistants: `public/llms.txt`
 - Images: `public/images/`
 
 ## Tokens
