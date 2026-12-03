@@ -33,12 +33,10 @@ Run `npm run tokens` after editing any token file.
 
 English lives at `/`, Spanish at `/es/`. The EN / ES switch in the header links each page to its translation.
 
-## Deploy to Vercel
+## Deploy
 
-1. Push this folder to a new GitHub repository.
-2. In Vercel, choose **Add New → Project**, import the repository. Vercel detects Astro; keep the defaults (build `npm run build`, output `dist`).
-3. Add your domain under **Settings → Domains**, and update `site` in `astro.config.mjs` to match.
+The site is hosted on GitHub Pages at https://elliotackland.github.io.
+Every push to `master` builds and publishes it automatically through the workflow in `.github/workflows/deploy.yml`.
+You can follow each run in the repository's Actions tab.
 
-## Deploy to GitHub Pages instead
-
-Use the official Astro action (`withastro/action`) and set `site` (and `base` if it isn't a user site) in `astro.config.mjs`.
+The original site is kept on the `old-site` branch.
