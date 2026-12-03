@@ -67,7 +67,14 @@ const [p1a, p1b] = t(lang, 'p1.text').split('{base}');
     line-height: 1.05;
   }
   .lead { font-size: var(--ea-font-size-lead); line-height: 1.5; }
-  .hint { font-size: var(--ea-font-size-small); }
+  .hint {
+    font-size: var(--ea-font-size-small);
+    justify-self: start;
+    background: var(--ea-color-surface-raised);
+    border: 1px solid var(--ea-color-border-default);
+    border-radius: 10px;
+    padding: var(--ea-space-stack-sm) var(--ea-space-stack-md);
+  }
   .block {
     margin-top: calc(var(--ea-space-section-gap) * 1.25);
     display: grid;
