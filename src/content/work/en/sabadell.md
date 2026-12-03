@@ -82,8 +82,8 @@ The system is kept healthy by a governance model with clear roles, which I worke
 A validation plugin, built by a developer on the team, compares a design's components and styles with the official libraries, gives it a percentage adherence score and flags detached or custom elements. Universal adoption of the plugin is now a KPI.
 
 <figure>
-  <img src="/images/sabadell-governance.webp" alt="Galatea governance slides: the maintainer team, DS Heroes and DS Users, the satellite team and strategic forum, and the five-step contribution process." loading="lazy" />
-  <figcaption>The governance model and contribution process.</figcaption>
+  <img src="/images/sabadell-governance.webp" alt="Galatea governance slides: the maintainer team, DS Heroes and DS Users, the satellite team and strategic forum, the five-step contribution process, working in branches and best-practice guidelines." loading="lazy" />
+  <figcaption>The governance model, contribution process and ways of working.</figcaption>
 </figure>
 
 ## Outcome

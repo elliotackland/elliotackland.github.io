@@ -82,8 +82,8 @@ El sistema se mantiene sano gracias a un modelo de gobernanza con roles claros, 
 Un plugin de validación, desarrollado por un developer del equipo, compara los componentes y estilos de un diseño con las librerías oficiales, le da un porcentaje de adherencia y señala los elementos desvinculados o hechos a medida. La adopción universal del plugin es ahora un KPI.
 
 <figure>
-  <img src="/images/sabadell-governance.webp" alt="Diapositivas de gobernanza de Galatea: equipo de mantenimiento, DS Heroes y DS Users, equipo satélite y foro estratégico, y el proceso de contribución en cinco pasos." loading="lazy" />
-  <figcaption>El modelo de gobernanza y el proceso de contribución.</figcaption>
+  <img src="/images/sabadell-governance.webp" alt="Diapositivas de gobernanza de Galatea: equipo de mantenimiento, DS Heroes y DS Users, equipo satélite y foro estratégico, el proceso de contribución en cinco pasos, el trabajo en branches y las directrices de buenas prácticas." loading="lazy" />
+  <figcaption>El modelo de gobernanza, el proceso de contribución y las formas de trabajo.</figcaption>
 </figure>
 
 ## Resultado

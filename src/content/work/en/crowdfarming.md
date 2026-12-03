@@ -8,8 +8,8 @@ role: Design System Designer, owner of the multibrand semantic token layer and t
 team: 2 frontend engineers (CrowdFarming), 1 frontend engineer (Sngular), 1 system owner and governance lead, and me
 scope: Public web app and back office
 stack: Figma libraries, Style Dictionary, GitHub, CSS custom properties
-cover: /images/crowdfarming-app.webp
-coverAlt: The CrowdFarming web app on a phone, showing a listing of small produce boxes.
+cover: /images/crowdfarming-tokens.webp
+coverAlt: "Pages from the Oliva token documentation: base to semantic mapping, the semantic colour naming anatomy, fluid typography across breakpoints and page spacing tokens."
 ---
 
 ## The challenge
@@ -27,6 +27,11 @@ I owned two things end to end: the **multibrand semantic token layer** and the *
 Before building anything, we audited the foundations and component libraries of both the public web app and the back office. The question for every component was simple: is it **core**, shared by every product and owned by the system, or **local**, specific to one product and owned by that team?
 
 That split decided what went into the rebuild. Components still in use stayed; one-off "snowflakes" were either absorbed into a core pattern or left local. It kept the new system small and honest about what it actually had to support.
+
+<figure>
+  <img src="/images/crowdfarming-governance.webp" alt="Oliva slides: the library architecture (Foundations, core components, additional components and brand assets), the design system workflow, the contribution flow and the hybrid governance model with design and development owners." loading="lazy" />
+  <figcaption>Library architecture, workflow, contribution flow and the hybrid governance model.</figcaption>
+</figure>
 
 ## The key decision: density that scales with the screen
 
@@ -51,11 +56,6 @@ Every semantic token reads left to right, from context to state, so anyone can t
 
 The namespace separates the two products (`olivads` and `olivabackds`), and spacing and typography tokens carry the breakpoint in their name, as in `olivads-desktop-space-page-padding-md`. A base value such as `base-color-blue-450` is only ever reached through a name like this.
 
-<figure>
-  <img src="/images/crowdfarming-semantic.webp" alt="Slides from the Oliva token documentation: base to semantic mapping, the naming anatomy, fluid typography across breakpoints and page spacing tokens." loading="lazy" />
-  <figcaption>From the token documentation: base to semantic mapping, naming anatomy, fluid type and page spacing.</figcaption>
-</figure>
-
 ## From Figma to code
 
 Figma stays the source of truth, and the path to code is automated, so a token change in design reaches both products without anyone retyping a value.
@@ -70,6 +70,11 @@ Figma stays the source of truth, and the path to code is automated, so a token c
 I rebuilt the library on the new token structure with two rules: QA first, and semantic tokens only. Base tokens aren't even published to designers, so no component can reference a raw colour or base value. Swapping the Foundations library in Figma re-themes every component at once, exactly as switching the CSS does in code.
 
 The rebuild was open to the whole design team rather than done behind closed doors. Designers could follow it, test components as they landed and give feedback through the workflow we had agreed together. Every semantic token is documented in Foundations with its name, value, sample and usage note, per breakpoint.
+
+<figure>
+  <img src="/images/crowdfarming-components.webp" alt="The Oliva component sticker sheet in Figma: buttons, button sets, segmented controls, chips, links, alerts, tags and form inputs." loading="lazy" />
+  <figcaption>The component sticker sheet: ready-made examples designers can paste into their files.</figcaption>
+</figure>
 
 <figure>
   <img src="/images/crowdfarming-foundations.webp" alt="Foundations documentation in Figma: semantic colour by role, typography for mobile, and page padding and gap tokens." loading="lazy" />

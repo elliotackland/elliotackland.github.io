@@ -8,8 +8,8 @@ role: Diseñador del sistema de diseño, responsable de la capa semántica de to
 team: 2 ingenieros frontend (CrowdFarming), 1 ingeniero frontend (Sngular), 1 responsable del sistema y de la gobernanza, y yo
 scope: Web pública y back office
 stack: Librerías de Figma, Style Dictionary, GitHub, CSS custom properties
-cover: /images/crowdfarming-app.webp
-coverAlt: La web de CrowdFarming en un móvil, con un listado de cajas pequeñas de fruta.
+cover: /images/crowdfarming-tokens.webp
+coverAlt: "Páginas de la documentación de tokens de Oliva: de base a semántico, anatomía del nombre de color semántico, tipografía fluida entre breakpoints y tokens de espaciado de página."
 ---
 
 ## El reto
@@ -27,6 +27,11 @@ Fui responsable de principio a fin de dos piezas: la **capa semántica de tokens
 Antes de construir nada, auditamos las foundations y las librerías de componentes de la web pública y del back office. La pregunta para cada componente era sencilla: ¿es **core**, compartido por todos los productos y propiedad del sistema, o **local**, específico de un producto y propiedad de ese equipo?
 
 Esa división decidió qué entraba en la reconstrucción. Los componentes en uso se quedaron; los "snowflakes" puntuales se integraron en un patrón core o se quedaron como locales. Así el nuevo sistema fue pequeño y honesto con lo que de verdad tenía que soportar.
+
+<figure>
+  <img src="/images/crowdfarming-governance.webp" alt="Diapositivas de Oliva: la arquitectura de librerías (Foundations, componentes core, componentes adicionales y brand assets), el flujo de trabajo del sistema, el flujo de contribución y el modelo de gobernanza híbrido con responsables de diseño y desarrollo." loading="lazy" />
+  <figcaption>Arquitectura de librerías, flujo de trabajo, flujo de contribución y modelo de gobernanza híbrido.</figcaption>
+</figure>
 
 ## La decisión clave: una densidad que escala con la pantalla
 
@@ -51,11 +56,6 @@ Cada token semántico se lee de izquierda a derecha, del contexto al estado, par
 
 El namespace separa los dos productos (`olivads` y `olivabackds`), y los tokens de espaciado y tipografía llevan el breakpoint en el nombre, como en `olivads-desktop-space-page-padding-md`. Un valor base como `base-color-blue-450` solo se alcanza a través de un nombre así.
 
-<figure>
-  <img src="/images/crowdfarming-semantic.webp" alt="Diapositivas de la documentación de tokens de Oliva: relación entre base y semántico, anatomía del nombre, tipografía fluida entre breakpoints y tokens de espaciado de página." loading="lazy" />
-  <figcaption>De la documentación de tokens: de base a semántico, anatomía del nombre, tipografía fluida y espaciado de página.</figcaption>
-</figure>
-
 ## De Figma al código
 
 Figma sigue siendo la fuente de verdad y el camino al código está automatizado, así que un cambio de token en diseño llega a los dos productos sin que nadie tenga que volver a escribir un valor.
@@ -70,6 +70,11 @@ Figma sigue siendo la fuente de verdad y el camino al código está automatizado
 Reconstruí la librería sobre la nueva estructura de tokens con dos reglas: QA primero y solo tokens semánticos. Los tokens base ni siquiera se publican para el equipo de diseño, así que ningún componente puede usar un color o un valor base directamente. Intercambiar la librería de Foundations en Figma cambia el tema de todos los componentes a la vez, igual que cambiar el CSS en código.
 
 La reconstrucción estuvo abierta a todo el equipo de diseño, no se hizo a puerta cerrada. El equipo podía seguirla, probar los componentes a medida que llegaban y dar feedback a través del flujo que habíamos acordado. Cada token semántico está documentado en Foundations con su nombre, valor, muestra y nota de uso, por breakpoint.
+
+<figure>
+  <img src="/images/crowdfarming-components.webp" alt="La sticker sheet de componentes de Oliva en Figma: botones, grupos de botones, segmented controls, chips, enlaces, alertas, etiquetas e inputs de formulario." loading="lazy" />
+  <figcaption>La sticker sheet de componentes: ejemplos listos para pegar en los diseños.</figcaption>
+</figure>
 
 <figure>
   <img src="/images/crowdfarming-foundations.webp" alt="Documentación de Foundations en Figma: color semántico por rol, tipografía para móvil y tokens de padding y gap de página." loading="lazy" />
