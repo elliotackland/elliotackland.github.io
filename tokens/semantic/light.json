@@ -1,20 +1,23 @@
 {
   "color": {
     "surface": {
-      "default": { "$value": "{base.color.grey.50}" },
-      "raised":  { "$value": "{base.color.white}" },
-      "sunken":  { "$value": "{base.color.grey.100}" }
+      "default": { "$value": "{base.color.cream.100}" },
+      "raised":  { "$value": "{base.color.cream.50}" },
+      "sunken":  { "$value": "{base.color.cream.200}" }
     },
     "content": {
-      "primary":   { "$value": "{base.color.grey.950}" },
-      "secondary": { "$value": "{base.color.grey.500}" }
+      "primary":   { "$value": "{base.color.grey.900}" },
+      "secondary": { "$value": "{base.color.grey.600}" }
     },
     "border": {
       "default": { "$value": "{base.color.grey.200}" },
       "strong":  { "$value": "{base.color.grey.300}" }
     },
+    "link": {
+      "default": { "$value": "{base.color.crimson.700}" }
+    },
     "annotation": {
-      "default": { "$value": "{base.color.magenta.500}" }
+      "default": { "$value": "{base.color.crimson.500}" }
     }
   }
 }

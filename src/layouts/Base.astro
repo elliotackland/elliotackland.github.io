@@ -124,6 +124,8 @@ const esPath = switchLang(path, 'es');
   }
   .wordmark {
     font-family: var(--ea-font-family-display);
+    font-weight: 600;
+    color: var(--ea-color-content-primary);
     font-size: 1.25rem;
     text-decoration: none;
   }
@@ -137,10 +139,10 @@ const esPath = switchLang(path, 'es');
   }
   nav a {
     text-decoration: none;
-    color: var(--ea-color-content-secondary);
+    color: var(--ea-color-link-default);
   }
   nav a:hover, nav a[aria-current='page'] {
-    color: var(--ea-color-content-primary);
+    color: var(--ea-color-annotation-default);
   }
   nav a[aria-current='page'] {
     text-decoration: underline;

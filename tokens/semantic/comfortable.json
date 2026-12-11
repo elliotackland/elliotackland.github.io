@@ -47,13 +47,16 @@
     },
     "family": {
       "text": {
-        "$value": "{base.font.family.sans}"
+        "$value": "{base.font.family.serif}"
       },
       "code": {
         "$value": "{base.font.family.mono}"
       },
       "display": {
         "$value": "{base.font.family.serif}"
+      },
+      "ui": {
+        "$value": "{base.font.family.sans}"
       }
     }
   }

@@ -3,12 +3,13 @@
  */
 
 [data-theme="dark"] {
-  --ea-color-surface-default: #121715;
-  --ea-color-surface-raised: #1b221f;
-  --ea-color-surface-sunken: #26302c;
-  --ea-color-content-primary: #f3f4f1;
-  --ea-color-content-secondary: #a9b1ac;
-  --ea-color-border-default: #26302c;
-  --ea-color-border-strong: #3c4844;
-  --ea-color-annotation-default: #ff7aac;
+  --ea-color-surface-default: #1a1918;
+  --ea-color-surface-raised: #211f1d;
+  --ea-color-surface-sunken: #272523;
+  --ea-color-content-primary: #f6f5f1;
+  --ea-color-content-secondary: #afb0b6;
+  --ea-color-border-default: #2e2c2a;
+  --ea-color-border-strong: #3b3936;
+  --ea-color-link-default: #ee8fc3;
+  --ea-color-annotation-default: #ee8fc3;
 }

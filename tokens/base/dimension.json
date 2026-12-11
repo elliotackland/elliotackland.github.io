@@ -83,7 +83,7 @@
       },
       "family": {
         "sans": {
-          "$value": "Avenir, 'Avenir Next', 'Nunito Sans', 'Helvetica Neue', Arial, sans-serif",
+          "$value": "'Lato', 'Helvetica Neue', Arial, sans-serif",
           "$type": "fontFamily"
         },
         "mono": {
@@ -91,7 +91,7 @@
           "$type": "fontFamily"
         },
         "serif": {
-          "$value": "'Playfair Display', Georgia, serif",
+          "$value": "'Newsreader', Georgia, serif",
           "$type": "fontFamily"
         }
       }
